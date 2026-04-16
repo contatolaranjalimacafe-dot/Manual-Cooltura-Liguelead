@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Manual de Cultura LigueLead: nossos valores, pilares, história e o código que nos une." />
+  <title>Manual de Cultura · LigueLead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Inter',sans-serif;background:#0B0E14;color:#E2EAF0;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  :root{
+    --teal:#2ECEAD;--teal-d:#1BA899;--teal-l:#5DE8D4;
+    --coral:#FF7A59;
+    --dark:#0B0E14;--dark2:#0F1520;--dark3:#141A27;
+    --card:rgba(255,255,255,0.03);--card-b:rgba(255,255,255,0.07);
+    --white:#fff;--hi:#F0F5F8;--body:#B8CBD8;--muted:#5E7280;
+    --red:#FF5E5E;
+    --r:18px;--rs:10px;
+    --sh:0 8px 40px rgba(0,0,0,.4);
+    --sht:0 8px 40px rgba(46,206,173,.2);
+    --mw:1160px;--py:112px;--nh:70px;
+  }
+
+  .container{max-width:var(--mw);margin:0 auto;padding:0 28px}
+  .teal{color:var(--teal)}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(46,206,173,.1);color:var(--teal);
+    font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    padding:6px 14px;border-radius:100px;margin-bottom:20px;
+    border:1px solid rgba(46,206,173,.2);
+  }
+  .tag::before{content:'';width:6px;height:6px;background:var(--teal);border-radius:50%}
+  .h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.15;color:var(--hi)}
+  .sub{font-size:1.05rem;color:var(--body);line-height:1.8;margin-top:18px;max-width:600px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .reveal.visible{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.45s}.d5{transition-delay:.6s}
+
+  .glass{
+    background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--card-b);border-radius:var(--r);
+    transition:background .3s,border-color .3s,transform .3s,box-shadow .3s;
+  }
+  .glass:hover{background:rgba(46,206,173,.05);border-color:rgba(46,206,173,.25);box-shadow:var(--sht)}
+
+  .btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#0B0E14;padding:14px 28px;border-radius:100px;font-weight:700;font-size:.92rem;transition:all .25s;cursor:pointer;border:none}
+  .btn-p:hover{background:var(--teal-l);transform:translateY(-2px);box-shadow:var(--sht)}
+  .btn-o{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--teal);padding:14px 28px;border-radius:100px;font-weight:700;font-size:.92rem;border:1.5px solid rgba(46,206,173,.35);transition:all .25s}
+  .btn-o:hover{background:rgba(46,206,173,.08);transform:translateY(-2px)}
+
+  /* PROGRESS */
+  #pb{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-l));z-index:9999;transition:width .08s linear}
+
+  /* NAV */
+  #nav{position:fixed;top:0;left:0;right:0;height:var(--nh);z-index:1000;padding:0 28px;transition:background .3s,box-shadow .3s}
+  #nav.sc{background:rgba(11,14,20,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+  .ni{max-width:var(--mw);margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between}
+  .nl{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;color:var(--white)}
+  .nlinks{display:flex;gap:28px;list-style:none}
+  .nlinks a{font-size:.82rem;font-weight:500;color:var(--body);transition:color .2s}
+  .nlinks a:hover{color:var(--teal)}
+  .nshare{background:var(--teal);color:#0B0E14;padding:8px 18px;border-radius:100px;font-size:.8rem;font-weight:700;transition:all .2s}
+  .nshare:hover{background:var(--teal-l);transform:scale(1.03)}
+  .hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;z-index:1010}
+  .hbg span{display:block;width:24px;height:2px;background:var(--teal);border-radius:2px;transition:all .3s}
+  .hbg.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+  .hbg.open span:nth-child(2){opacity:0}
+  .hbg.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+  #mn{display:none;position:fixed;inset:0;z-index:1005;background:rgba(11,14,20,.97);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:36px}
+  #mn.open{display:flex}
+  #mn a{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:700;color:var(--hi);transition:color .2s}
+  #mn a:hover{color:var(--teal)}
+  @media(max-width:900px){.nlinks,.nshare{display:none}.hbg{display:flex}}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:var(--nh)}
+  .hbg-layer{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 65% 35%,rgba(46,206,173,.12) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 15% 75%,rgba(46,206,173,.06) 0%,transparent 60%)}
+  .hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(46,206,173,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(46,206,173,.03) 1px,transparent 1px);background-size:64px 64px}
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+  .o1{width:420px;height:420px;background:var(--teal);top:-120px;right:8%;opacity:.06;animation:of 9s ease-in-out infinite}
+  .o2{width:220px;height:220px;background:var(--coral);bottom:8%;left:4%;opacity:.05;animation:of 13s ease-in-out infinite reverse}
+  @keyframes of{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.04)}}
+  .hcont{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;padding:60px 0}
+  .hbadge{display:inline-flex;align-items:center;gap:10px;background:rgba(46,206,173,.08);border:1px solid rgba(46,206,173,.2);border-radius:100px;padding:8px 18px;font-size:.77rem;color:var(--teal);margin-bottom:32px;font-weight:600}
+  .bdot{width:8px;height:8px;background:var(--teal);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(46,206,173,.4)}50%{opacity:.7;transform:scale(1.2);box-shadow:0 0 0 6px rgba(46,206,173,0)}}
+  .htitle{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.8rem,5.5vw,4.4rem);font-weight:800;line-height:1.08;color:var(--white);margin-bottom:24px}
+  .htitle .acc{background:linear-gradient(135deg,var(--teal),var(--teal-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  #tw{border-right:2px solid var(--teal);padding-right:4px;min-height:1em}
+  .hdesc{font-size:1.08rem;color:var(--body);line-height:1.8;margin-bottom:40px;max-width:520px}
+  .hacts{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+  .hmeta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .hm{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted)}
+  .hmdot{width:5px;height:5px;background:var(--teal);border-radius:50%}
+  .hvisual{display:flex;align-items:center;justify-content:center}
+  .hcard{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(46,206,173,.15);border-radius:24px;padding:36px;width:100%;max-width:400px;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.06)}
+  .mascot{width:96px;height:96px;background:linear-gradient(135deg,var(--teal),#1A8B7A);border-radius:22px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(46,206,173,.3);animation:fl 5s ease-in-out infinite;position:relative}
+  .mascot::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:60px;height:10px;background:radial-gradient(ellipse,rgba(46,206,173,.3),transparent)}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .mct{text-align:center;font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--teal);margin-bottom:4px}
+  .mcs{text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:24px}
+  .hstats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sbox{background:rgba(46,206,173,.06);border:1px solid rgba(46,206,173,.1);border-radius:12px;padding:14px;text-align:center}
+  .sn{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:800;color:var(--teal);line-height:1}
+  .sl{font-size:.7rem;color:var(--muted);margin-top:5px;line-height:1.4}
+  @media(max-width:900px){.hcont{grid-template-columns:1fr;gap:40px}.hvisual{display:none}}
+
+  /* NÚMEROS */
+  #nums{padding:52px 0;background:var(--dark2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+  .ng{display:grid;grid-template-columns:repeat(4,1fr)}
+  .ni2{text-align:center;padding:20px 16px;border-right:1px solid rgba(255,255,255,.05)}
+  .ni2:last-child{border-right:none}
+  .nn{font-family:'Space Grotesk',sans-serif;font-size:2.6rem;font-weight:800;color:var(--teal);line-height:1}
+  .nl2{font-size:.75rem;color:var(--muted);margin-top:8px;letter-spacing:.06em;text-transform:uppercase}
+  @media(max-width:768px){.ng{grid-template-columns:repeat(2,1fr)}.ni2{border-right:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}.ni2:nth-child(even){border-right:none}}
+
+  /* DESCUBRA */
+  #descubra{padding:var(--py) 0;background:var(--dark2)}
+  .dg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+  .dc{padding:36px 30px;border-radius:var(--r);background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);transition:all .3s;position:relative;overflow:hidden}
+  .dc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:0;transition:opacity .3s}
+  .dc:hover{transform:translateY(-6px);border-color:rgba(46,206,173,.2);box-shadow:var(--sht)}
+  .dc:hover::before{opacity:1}
+  .diw{width:56px;height:56px;background:rgba(46,206,173,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin-bottom:24px}
+  .dc h3{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:var(--hi);margin-bottom:12px}
+  .dc p{font-size:.9rem;color:var(--body);line-height:1.75}
+  @media(max-width:768px){.dg{grid-template-columns:1fr}}
+
+  /* HISTÓRIA */
+  #historia{padding:var(--py) 0;background:var(--dark)}
+  .tl{position:relative;margin-top:64px;padding-left:60px}
+  .tl::before{content:'';position:absolute;left:20px;top:8px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--teal),rgba(46,206,173,.05))}
+  .tli{position:relative;margin-bottom:52px}
+  .tli:last-child{margin-bottom:0}
+  .tdot{position:absolute;left:-48px;top:6px;width:16px;height:16px;background:var(--teal);border-radius:50%;box-shadow:0 0 0 4px rgba(46,206,173,.15),0 0 20px rgba(46,206,173,.25);z-index:1}
+  .tphase{font-size:.68rem;font-weight:700;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+  .tli h3{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:var(--hi);margin-bottom:10px}
+  .tli p{font-size:.92rem;color:var(--body);line-height:1.82;max-width:600px}
+  .tyear{display:inline-block;background:rgba(46,206,173,.1);color:var(--teal);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:100px;margin-bottom:10px;border:1px solid rgba(46,206,173,.2)}
+
+  /* PMV */
+  #pmv{padding:var(--py) 0;background:var(--dark2)}
+  .pmvg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+  .pmvc{border-radius:var(--r);padding:40px 32px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+  .pmvc:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+  .pmvc.pp{background:linear-gradient(145deg,rgba(46,206,173,.08) 0%,rgba(11,14,20,.8) 100%);border:1px solid rgba(46,206,173,.18)}
+  .pmvc.pm{background:linear-gradient(145deg,#1a7060 0%,#0d2520 100%);border:1px solid rgba(46,206,173,.28)}
+  .pmvc.pv{background:linear-gradient(145deg,rgba(255,122,89,.08) 0%,rgba(11,14,20,.8) 100%);border:1px solid rgba(255,122,89,.15)}
+  .pmvi{font-size:2.4rem;margin-bottom:20px}
+  .pmvc h3{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:16px}
+  .pmvc p{font-size:.92rem;line-height:1.82;color:rgba(255,255,255,.82)}
+  @media(max-width:768px){.pmvg{grid-template-columns:1fr}}
+
+  /* MOVE */
+  #move{padding:var(--py) 0;background:var(--dark)}
+  .mvg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:56px}
+  .mvi{display:flex;gap:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:var(--rs);padding:20px 24px;transition:all .3s}
+  .mvi:hover{border-color:rgba(46,206,173,.25);transform:translateX(5px);background:rgba(46,206,173,.04)}
+  .mvb{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:7px}
+  .mvi p{font-size:.9rem;color:var(--body);line-height:1.7}
+  @media(max-width:768px){.mvg{grid-template-columns:1fr}}
+
+  /* CRESCIMENTO */
+  #crescimento{padding:var(--py) 0;background:var(--dark2)}
+  .cyc{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;background:rgba(255,255,255,.025);border:1px solid rgba(46,206,173,.12);border-radius:var(--r);overflow:hidden;margin-top:64px}
+  .cs{padding:48px 28px;text-align:center}
+  .ca{font-size:1.8rem;color:var(--teal);font-weight:700;padding:0 4px}
+  .cn{width:56px;height:56px;background:linear-gradient(135deg,var(--teal),var(--teal-d));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:800;color:#0B0E14;margin:0 auto 16px}
+  .cs p{font-size:.95rem;color:var(--body);font-weight:500}
+  .bq{margin-top:48px;padding:32px 40px;background:rgba(46,206,173,.05);border-left:3px solid var(--teal);border-radius:0 var(--rs) var(--rs) 0}
+  .bq p{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;color:var(--hi);font-style:italic;line-height:1.6}
+  @media(max-width:768px){.cyc{grid-template-columns:1fr}.ca{transform:rotate(90deg);display:block;text-align:center;padding:4px 0}}
+
+  /* CEO */
+  #ceo{padding:96px 0;background:linear-gradient(160deg,#0A1F18,#0B0E14);position:relative;overflow:hidden}
+  #ceo::before{content:'\201C';position:absolute;top:-80px;left:20px;font-size:26rem;color:rgba(46,206,173,.04);font-family:Georgia,serif;line-height:1;pointer-events:none}
+  .ceoi{text-align:center;max-width:820px;margin:0 auto;position:relative;z-index:2}
+  .ceot{font-size:.75rem;font-weight:700;color:var(--teal);letter-spacing:.18em;text-transform:uppercase;margin-bottom:24px}
+  .ceoq{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:700;color:var(--white);line-height:1.4}
+  .ceon{margin-top:28px;font-size:.88rem;color:var(--muted)}
+
+  /* COLEGAS */
+  #colegas{padding:var(--py) 0;background:var(--dark)}
+  .nline{display:inline-block;font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:800;color:var(--coral);border-bottom:3px solid var(--coral);padding-bottom:2px;margin-bottom:40px;letter-spacing:-.02em}
+  .cg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+  .cc{display:flex;gap:20px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);padding:28px;transition:all .3s}
+  .cc:hover{border-color:rgba(46,206,173,.25);transform:translateY(-4px);box-shadow:var(--sht)}
+  .cic{width:52px;height:52px;flex-shrink:0;background:rgba(46,206,173,.08);border:1px solid rgba(46,206,173,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+  .cc h4{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:var(--teal);margin-bottom:8px}
+  .cc p{font-size:.87rem;color:var(--body);line-height:1.7}
+  .mbox{margin-top:40px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:28px 32px;font-style:italic;color:var(--body);font-size:.95rem;line-height:1.8}
+  @media(max-width:768px){.cg{grid-template-columns:1fr}}
+
+  /* MANIFESTO */
+  #manifesto{padding:var(--py) 0;background:linear-gradient(175deg,var(--dark3),var(--dark2))}
+  .mfc{background:rgba(46,206,173,.04);border:1px solid rgba(46,206,173,.15);border-radius:var(--r);padding:60px 56px;position:relative;overflow:hidden}
+  .mfc::after{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(ellipse,rgba(46,206,173,.08),transparent 70%);pointer-events:none}
+  .mfc h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;color:var(--teal);margin-bottom:28px}
+  .mfc p{font-size:1.02rem;color:var(--body);line-height:1.9;margin-bottom:20px;max-width:760px}
+  .mfc p:last-child{margin-bottom:0}
+  .mfc strong{color:var(--teal);font-weight:600}
+  @media(max-width:768px){.mfc{padding:36px 28px}}
+
+  /* TRÍADE */
+  #triade{padding:var(--py) 0;background:var(--dark)}
+  .trl{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:64px}
+  .vennw{display:flex;align-items:center;justify-content:center}
+  .tlist{display:flex;flex-direction:column;gap:20px}
+  .tri{display:flex;gap:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:20px 24px;transition:border-color .3s,background .3s}
+  .tri:hover{border-color:var(--teal);background:rgba(46,206,173,.04)}
+  .tib{width:38px;height:38px;flex-shrink:0;background:var(--teal);color:#0B0E14;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:800}
+  .tri h4{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;color:var(--teal);margin-bottom:6px}
+  .tri p{font-size:.85rem;color:var(--body);line-height:1.65}
+  @media(max-width:768px){.trl{grid-template-columns:1fr}}
+
+  /* PILARES - 7 cards centrados */
+  #pilares{padding:var(--py) 0;background:var(--dark2)}
+  .plg{display:grid;grid-template-columns:repeat(8,1fr);gap:16px;margin-top:64px}
+  .pl{grid-column:span 2;padding:36px 24px;text-align:center;background:rgba(255,255,255,.025);border:1px solid rgba(46,206,173,.08);border-radius:var(--r);transition:all .3s;position:relative;overflow:hidden}
+  .pl::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:0;transition:opacity .3s}
+  .pl:hover{background:rgba(46,206,173,.06);transform:translateY(-6px);box-shadow:var(--sht);border-color:rgba(46,206,173,.25)}
+  .pl:hover::before{opacity:1}
+  .pl:nth-child(5){grid-column:2/span 2}
+  .pl:nth-child(6){grid-column:4/span 2}
+  .pl:nth-child(7){grid-column:6/span 2}
+  .pli{font-size:2.6rem;margin-bottom:18px;display:block}
+  .pl-sub{font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .pl h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:var(--teal);margin-bottom:10px;line-height:1.3}
+  .pl p{font-size:.84rem;color:var(--body);line-height:1.72}
+  @media(max-width:900px){.plg{grid-template-columns:repeat(4,1fr)}.pl,.pl:nth-child(5),.pl:nth-child(6),.pl:nth-child(7){grid-column:span 2}}
+  @media(max-width:600px){.plg{grid-template-columns:repeat(2,1fr)}.pl,.pl:nth-child(5),.pl:nth-child(6),.pl:nth-child(7){grid-column:span 1}}
+
+  /* MOMENTOS */
+  #momentos{padding:var(--py) 0;background:var(--dark)}
+  .mg{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px}
+  .mc{border-radius:var(--r);padding:48px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+  .mc:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+  .mc.ah{background:linear-gradient(145deg,rgba(46,206,173,.08) 0%,rgba(15,21,32,.95) 100%);border:1px solid rgba(46,206,173,.2)}
+  .mc.me{background:linear-gradient(145deg,rgba(255,122,89,.07) 0%,rgba(15,21,32,.95) 100%);border:1px solid rgba(255,122,89,.2)}
+  .mc::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;opacity:.06;pointer-events:none}
+  .mc.ah::before{background:var(--teal)}
+  .mc.me::before{background:var(--coral)}
+  .mfreq{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:100px;margin-bottom:20px}
+  .ah .mfreq{background:rgba(46,206,173,.1);border:1px solid rgba(46,206,173,.2);color:var(--teal)}
+  .me .mfreq{background:rgba(255,122,89,.1);border:1px solid rgba(255,122,89,.2);color:var(--coral)}
+  .mc-icon{font-size:3rem;margin-bottom:20px;display:block}
+  .mc h3{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:800;color:var(--white);margin-bottom:16px;line-height:1.2}
+  .mc>.intro{font-size:1rem;color:var(--body);line-height:1.82;margin-bottom:20px}
+  .mc-items{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+  .mci{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.03);border-radius:var(--rs);padding:14px 16px}
+  .mci-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+  .ah .mci-dot{background:var(--teal)}
+  .me .mci-dot{background:var(--coral)}
+  .mci p{font-size:.88rem;color:var(--body);line-height:1.65}
+  .mc-ceo{margin-top:24px;display:flex;align-items:center;gap:12px;background:rgba(255,122,89,.06);border:1px solid rgba(255,122,89,.15);border-radius:var(--rs);padding:14px 18px}
+  .mc-ceo span{font-size:.88rem;color:var(--body);line-height:1.5}
+  .mc-ceo strong{color:var(--coral)}
+  @media(max-width:768px){.mg{grid-template-columns:1fr}}
+
+  /* 9 VERDADES */
+  #verdades{padding:var(--py) 0;background:var(--dark)}
+  .vg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+  .vc{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;transition:all .3s}
+  .vc::before{content:attr(data-n);position:absolute;top:-12px;right:10px;font-family:'Space Grotesk',sans-serif;font-size:5.5rem;font-weight:800;color:rgba(46,206,173,.04);line-height:1;pointer-events:none}
+  .vc:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:var(--sht)}
+  .vc h4{font-family:'Space Grotesk',sans-serif;font-size:.97rem;font-weight:700;color:var(--teal);margin-bottom:12px;line-height:1.35}
+  .vc p{font-size:.85rem;color:var(--body);line-height:1.7}
+  @media(max-width:900px){.vg{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.vg{grid-template-columns:1fr}}
+
+  /* TRABALHO */
+  #trabalho{padding:var(--py) 0;background:var(--dark2)}
+  .trg{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px;align-items:start}
+  .trt p{font-size:1rem;color:var(--body);line-height:1.85;margin-bottom:18px}
+  .trt .hi2{color:var(--teal);font-weight:600}
+  .alc{background:rgba(255,94,94,.06);border:1px solid rgba(255,94,94,.2);border-radius:var(--r);padding:32px}
+  .alc h4{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;color:#FF6B6B;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+  .alr{display:flex;gap:12px;margin-bottom:16px}
+  .alr:last-child{margin-bottom:0}
+  .alb{width:8px;height:8px;background:#FF6B6B;border-radius:50%;flex-shrink:0;margin-top:8px}
+  .alr p{font-size:.9rem;color:var(--body);line-height:1.65}
+  @media(max-width:768px){.trg{grid-template-columns:1fr}}
+
+  /* COOLTURA */
+  #cooltura{padding:var(--py) 0;background:var(--dark);position:relative;overflow:hidden}
+  #cooltura::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 100%,rgba(46,206,173,.05),transparent 70%)}
+  .ci{background:rgba(46,206,173,.05);border:1px solid rgba(46,206,173,.15);border-radius:var(--r);padding:40px 44px;margin-top:56px;margin-bottom:52px}
+  .ci p{font-size:1rem;color:var(--body);line-height:1.85}
+  .eg{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .ec{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);padding:32px;transition:all .3s;position:relative;overflow:hidden}
+  .ec::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(46,206,173,.04),transparent);opacity:0;transition:opacity .3s}
+  .ec:hover{border-color:rgba(46,206,173,.3);transform:translateY(-4px)}
+  .ec:hover::before{opacity:1}
+  .ee{font-size:2.5rem;margin-bottom:18px;display:block}
+  .ec h3{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:var(--teal);margin-bottom:12px}
+  .ec p{font-size:.9rem;color:var(--body);line-height:1.75}
+  @media(max-width:768px){.eg{grid-template-columns:1fr}}
+
+  /* LÍDERES */
+  #lideres{padding:var(--py) 0;background:var(--dark2)}
+  .li{background:rgba(255,255,255,.025);border:1px solid rgba(46,206,173,.15);border-radius:var(--r);padding:40px;margin-bottom:60px}
+  .li p{font-size:1rem;color:var(--body);line-height:1.82}
+  .ls{margin-bottom:60px}
+  .lsh{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--hi);margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(46,206,173,.1)}
+  .el{display:flex;flex-direction:column;gap:12px}
+  .er{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04);border-radius:var(--rs);padding:16px 20px;transition:border-color .3s}
+  .er:hover{border-color:rgba(46,206,173,.25)}
+  .ck{color:var(--teal);font-size:1rem;flex-shrink:0;margin-top:1px}
+  .er p{font-size:.9rem;color:var(--body);line-height:1.6}
+  .fg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .fi{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04);border-radius:var(--rs);padding:20px;transition:all .3s}
+  .fi:hover{border-color:var(--teal);transform:translateX(4px)}
+  .fn{width:34px;height:34px;flex-shrink:0;background:linear-gradient(135deg,var(--teal),var(--teal-d));border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:800;color:#0B0E14}
+  .fi h5{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:700;color:var(--teal);margin-bottom:6px}
+  .fi p{font-size:.82rem;color:var(--body);line-height:1.6}
+  .vbox{background:rgba(255,255,255,.025);border-left:3px solid var(--teal);border-radius:0 var(--rs) var(--rs) 0;padding:28px 32px}
+  .vbox p{font-size:.95rem;color:var(--body);line-height:1.85}
+  .vbox strong{color:var(--teal);font-weight:600}
+  .delg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .di{background:rgba(46,206,173,.04);border:1px solid rgba(46,206,173,.12);border-radius:var(--rs);padding:22px}
+  .di h5{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:700;color:var(--teal);margin-bottom:10px}
+  .di p{font-size:.85rem;color:var(--body);line-height:1.65}
+  .r3{background:rgba(255,255,255,.025);border:1px solid rgba(46,206,173,.12);border-radius:var(--r);padding:40px}
+  .r3n{font-family:'Space Grotesk',sans-serif;font-size:6rem;font-weight:800;color:var(--teal);line-height:1;margin-bottom:8px}
+  .r3 h4{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;color:var(--hi);margin-bottom:20px}
+  .rl{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .rl li{display:flex;gap:10px;font-size:.9rem;color:var(--body);line-height:1.65}
+  .rl li::before{content:'→';color:var(--teal);font-weight:700;flex-shrink:0}
+  .pqg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .pqc{display:flex;gap:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:var(--rs);padding:22px;transition:border-color .3s}
+  .pqc:hover{border-color:var(--teal)}
+  .pqn{width:36px;height:36px;flex-shrink:0;background:var(--dark3);border:2px solid var(--teal);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:800;color:var(--teal)}
+  .pqc p{font-size:.88rem;color:var(--body);line-height:1.6}
+  .prg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .pri{display:flex;gap:12px;background:rgba(46,206,173,.04);border:1px solid rgba(46,206,173,.1);border-radius:var(--rs);padding:14px 18px;transition:all .3s}
+  .pri:hover{background:rgba(46,206,173,.1);border-color:var(--teal)}
+  .prn{font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:800;color:var(--teal);flex-shrink:0;min-width:24px}
+  .pri p{font-size:.85rem;color:var(--body);line-height:1.55}
+  @media(max-width:768px){.fg,.delg,.pqg,.prg{grid-template-columns:1fr}}
+
+  /* ENCERRAMENTO */
+  #enc{padding:var(--py) 0;background:linear-gradient(150deg,#081A14,#0B0E14);position:relative;overflow:hidden}
+  #enc::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(46,206,173,.08),transparent 70%)}
+  .enci{text-align:center;max-width:720px;margin:0 auto;position:relative;z-index:2}
+  .enci h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;color:var(--white);margin-bottom:24px}
+  .enci p{font-size:1.05rem;color:var(--body);line-height:1.82;margin-bottom:18px}
+  .cs2{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:800;color:var(--teal);margin:36px 0;letter-spacing:-.02em}
+  .ecta{margin-top:40px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+
+  /* QR */
+  #qrs{padding:80px 0;background:var(--dark2)}
+  .qrl{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .qrt h3{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--hi);margin-bottom:16px}
+  .qrt p{font-size:.95rem;color:var(--body);line-height:1.8;margin-bottom:14px}
+  .qtags{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .qtag{background:rgba(46,206,173,.08);border:1px solid rgba(46,206,173,.2);border-radius:100px;padding:8px 16px;font-size:.78rem;color:var(--teal);font-weight:600}
+  .qvis{display:flex;flex-direction:column;align-items:center;gap:20px}
+  .qbox{background:var(--white);padding:20px;border-radius:var(--r);box-shadow:var(--sht)}
+  #qrc canvas,#qrc img{display:block !important}
+  .qcap{font-size:.78rem;color:var(--muted);text-align:center}
+  @media(max-width:768px){.qrl{grid-template-columns:1fr}}
+
+  /* FOOTER */
+  footer{background:#070A0F;padding:48px 0}
+  .fi2{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+  .flogo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:var(--teal)}
+  .ft{font-size:.82rem;color:var(--muted)}
+  .flinks{display:flex;gap:20px}
+  .flinks a{font-size:.82rem;color:var(--muted);transition:color .2s}
+  .flinks a:hover{color:var(--teal)}
+
+  /* FAB */
+  #fab{position:fixed;bottom:28px;right:28px;width:48px;height:48px;background:var(--teal);color:#0B0E14;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 20px rgba(46,206,173,.4);opacity:0;transform:translateY(16px) scale(.8);transition:all .3s;z-index:100;font-weight:700}
+  #fab.vis{opacity:1;transform:none}
+  #fab:hover{background:var(--teal-l);transform:scale(1.1)}
+  </style>
+</head>
+<body>
+
+<div id="pb"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="ni">
+    <div class="nl">
+      <img src="data:image/png;base64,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" alt="LigueLead" height="36" style="display:block">
+    </div>
+    <ul class="nlinks">
+      <li><a href="#descubra">Sobre</a></li>
+      <li><a href="#pmv">Propósito</a></li>
+      <li><a href="#verdades">Verdades</a></li>
+      <li><a href="#cooltura">Cooltura</a></li>
+      <li><a href="#momentos">Rituais</a></li>
+      <li><a href="#lideres">Líderes</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:12px">
+      <a href="#qrs" class="nshare">📲 Compartilhar</a>
+      <button class="hbg" id="hbtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="mn">
+  <a href="#descubra" class="mn-link">Sobre</a>
+  <a href="#historia" class="mn-link">História</a>
+  <a href="#pmv" class="mn-link">Propósito</a>
+  <a href="#verdades" class="mn-link">Verdades</a>
+  <a href="#cooltura" class="mn-link">Cooltura</a>
+  <a href="#momentos" class="mn-link">Rituais</a>
+  <a href="#lideres" class="mn-link">Líderes</a>
+  <a href="#qrs" class="mn-link" style="color:var(--teal)">📲 Compartilhar</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg-layer"></div>
+  <div class="hgrid"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="container">
+    <div class="hcont">
+      <div class="hleft">
+        <div class="hbadge"><div class="bdot"></div>Manual de Cultura · 2026</div>
+        <h1 class="htitle">
+          Bem-vindo ao time,<br>
+          <span class="acc" id="tw">Liguer!</span>
+        </h1>
+        <p class="hdesc">
+          Você está entrando em um time de pessoas que acreditam que a comunicação certa, no momento certo, com a pessoa certa, transforma trajetórias. Este manual é o seu passaporte, leia com atenção, carregue na prática.
+        </p>
+        <div class="hacts">
+          <a href="#descubra" class="btn-p">Começar a jornada ↓</a>
+          <a href="#qrs" class="btn-o">📲 QR Code</a>
+        </div>
+        <div class="hmeta">
+          <div class="hm"><div class="hmdot"></div>Leitura estimada: ~15 min</div>
+          <div class="hm"><div class="hmdot"></div>9 Verdades e Mandamentos</div>
+          <div class="hm"><div class="hmdot"></div>3 Pilares Fundamentais</div>
+        </div>
+      </div>
+      <div class="hvisual">
+        <div class="hcard">
+          <div class="mascot">
+            <svg class="mascot-svg" width="52" height="52" viewBox="0 0 52 52" fill="none">
+              <circle cx="26" cy="26" r="12" stroke="#0B0E14" stroke-width="2.5"/>
+              <circle cx="26" cy="26" r="5" fill="#0B0E14"/>
+              <line x1="26" y1="8" x2="26" y2="14" stroke="#0B0E14" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="26" y1="38" x2="26" y2="44" stroke="#0B0E14" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="8" y1="26" x2="14" y2="26" stroke="#0B0E14" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="38" y1="26" x2="44" y2="26" stroke="#0B0E14" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="26" cy="8" r="3" fill="#0B0E14"/>
+              <circle cx="26" cy="44" r="3" fill="#0B0E14"/>
+              <circle cx="8" cy="26" r="3" fill="#0B0E14"/>
+              <circle cx="44" cy="26" r="3" fill="#0B0E14"/>
+            </svg>
+          </div>
+          <p class="mct">Olá, eu sou o Ligue!</p>
+          <p class="mcs">Seu guia de jornada na LigueLead.</p>
+          <div class="hstats">
+            <div class="sbox"><div class="sn" data-target="9">0</div><div class="sl">Verdades e Mandamentos</div></div>
+            <div class="sbox"><div class="sn" data-target="7">0</div><div class="sl">Pilares Fundamentais</div></div>
+            <div class="sbox"><div class="sn" data-target="8">0</div><div class="sl">Funções do Líder</div></div>
+            <div class="sbox"><div class="sn" style="font-size:1.3rem">∞</div><div class="sl">Potencial de Crescimento</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<section id="nums">
+  <div class="container">
+    <div class="ng reveal">
+      <div class="ni2">
+        <div class="nn"><span class="counter" data-target="1">0</span><span>M+</span></div>
+        <div class="nl2">Mensagens por dia</div>
+      </div>
+      <div class="ni2">
+        <div class="nn"><span class="counter" data-target="500">0</span><span>K+</span></div>
+        <div class="nl2">Clientes impactados</div>
+      </div>
+      <div class="ni2">
+        <div class="nn"><span class="counter" data-target="4">0</span><span>+</span></div>
+        <div class="nl2">Anos conectando</div>
+      </div>
+      <div class="ni2">
+        <div class="nn">100<span>%</span></div>
+        <div class="nl2">Comprometidos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESCUBRA -->
+<section id="descubra">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Descubra a LigueLead</span>
+      <h2 class="h2">Uma empresa que conecta,<br>transforma e <span class="teal">cresce junto</span></h2>
+      <p class="sub">Aqui você vai encontrar nossa história, o que nos move, os valores que vivemos todos os dias e o que torna a LigueLead um lugar único para trabalhar.</p>
+    </div>
+    <div class="dg">
+      <div class="dc reveal d1">
+        <div class="diw">💬</div>
+        <h3>Comunicação Inteligente</h3>
+        <p>Somos uma plataforma de automação de comunicação: ligações automáticas, SMS, WhatsApp e e-mail. Conectamos pessoas e negócios de forma personalizada, humanizada e em escala.</p>
+      </div>
+      <div class="dc reveal d2">
+        <div class="diw">📡</div>
+        <h3>Conexões que Importam</h3>
+        <p>Criamos pontes reais entre infoprodutores e seus leads. Cada mensagem enviada carrega o potencial de transformar uma vida. Nossa tecnologia é o fio que une quem ensina a quem quer aprender.</p>
+      </div>
+      <div class="dc reveal d3">
+        <div class="diw">⚡</div>
+        <h3>Tecnologia de Verdade</h3>
+        <p>Inovação não é buzzword aqui, é o nosso DNA. Investimos em tecnologia de ponta para tornar a comunicação em escala algo acessível, eficiente e genuinamente poderoso para o mercado digital.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section id="historia">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">De onde viemos</span>
+      <h2 class="h2">Nossa <span class="teal">história</span></h2>
+      <p class="sub">Grandes empresas nascem de problemas reais. A nossa não foi diferente.</p>
+    </div>
+    <div class="tl">
+      <div class="timeline-line" style="position:absolute;left:-40px;top:8px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--teal),rgba(46,206,173,.05))"></div>
+      <div class="tli reveal d1">
+        <div class="tdot" style="left:-48px"></div>
+        <div class="tyear">2019 – 2020</div>
+        <div class="tphase">Fase 01 · A Centelha</div>
+        <h3>Início Humilde, Propósito Gigante</h3>
+        <p>Tudo começou com um problema real: infoprodutores precisavam de alcance, e o mercado não tinha a solução certa. A LigueLead nasceu dessa janela, pequena, mas incrivelmente poderosa. Com uma equipe enxuta e paixão inabalável, demos os primeiros passos para transformar a comunicação digital no Brasil.</p>
+      </div>
+      <div class="tli reveal d2">
+        <div class="tdot" style="left:-48px"></div>
+        <div class="tyear">2021 – 2023</div>
+        <div class="tphase">Fase 02 · O Voo</div>
+        <h3>Crescimento Acelerado</h3>
+        <p>Com produto no mercado e clientes reais, o crescimento veio rápido. Atraímos talentos que não se contentavam com o ordinário, Liguers que, como nós, acreditavam que havia uma forma melhor de fazer as coisas. Expandimos para todo o Brasil e construímos uma cultura que vai além de qualquer manual.</p>
+      </div>
+      <div class="tli reveal d3">
+        <div class="tdot" style="left:-48px"></div>
+        <div class="tyear">2024+</div>
+        <div class="tphase">Fase 03 · A Referência</div>
+        <h3>Legado de Impacto</h3>
+        <p>Hoje a LigueLead é reconhecida como pioneira na automação de comunicação para o mercado digital brasileiro. Construímos tecnologia, cultura e, mais importante, relacionamentos que duram. Nosso legado está sendo escrito a cada mensagem enviada, a cada Liguer que cresce, a cada vida transformada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PMV -->
+<section id="pmv">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">O que nos guia</span>
+      <h2 class="h2">Propósito, Missão<br>e <span class="teal">Visão</span></h2>
+    </div>
+    <div class="pmvg">
+      <div class="pmvc pp reveal d1">
+        <div class="pmvi">🎯</div>
+        <h3>Propósito</h3>
+        <p>Aumentar o alcance da transformação promovida por educadores digitais, possibilitando que mais pessoas atinjam seus objetivos e vivam a vida que sempre sonharam.</p>
+      </div>
+      <div class="pmvc pm reveal d2">
+        <div class="pmvi">🚀</div>
+        <h3>Missão</h3>
+        <p>Para infoprodutores e negócios digitais que desejam escalar a comunicação individual, a LigueLead oferece automatização da régua de comunicação, ligações automáticas, SMS, WhatsApp e e-mail, para alcançar, relacionar, engajar e vender nos funis de marketing e vendas de forma personalizada, simplificada e integrada.</p>
+      </div>
+      <div class="pmvc pv reveal d3">
+        <div class="pmvi">🌟</div>
+        <h3>Visão</h3>
+        <p>Ser o melhor recurso de comunicação para amplificar a voz daqueles que desejam compartilhar conhecimento e soluções, enquanto encantamos, nos divertimos e crescemos em ritmo alucinante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOVE -->
+<section id="move">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">O que nos move</span>
+      <h2 class="h2">Os valores que<br><span class="teal">vivemos todo dia</span></h2>
+      <p class="sub">Não são palavras num quadro. São atitudes que praticamos, decisões que tomamos e a forma como nos relacionamos com cada pessoa que cruza nosso caminho.</p>
+    </div>
+    <div class="mvg">
+      <div class="mvi reveal d1"><div class="mvb"></div><p><strong style="color:var(--hi)">Conexões humanas autênticas.</strong> Criamos ligações reais entre lançadores digitais e seus leads, não somos só uma ferramenta, somos uma ponte que une quem tem conhecimento a quem precisa dele.</p></div>
+      <div class="mvi reveal d2"><div class="mvb"></div><p><strong style="color:var(--hi)">Alta performance e excelência.</strong> Nosso compromisso é entregar resultados superiores e manter padrões elevados sem negociação. Excelência não é esforço extra, é o nosso normal.</p></div>
+      <div class="mvi reveal d3"><div class="mvb"></div><p><strong style="color:var(--hi)">Protagonismo e responsabilidade.</strong> Valorizamos quem toma a frente, resolve e não espera que ninguém resolva por eles. Aqui você é protagonista da sua própria história.</p></div>
+      <div class="mvi reveal d4"><div class="mvb"></div><p><strong style="color:var(--hi)">Cliente sempre em primeiro.</strong> Todas as nossas decisões são orientadas por uma única pergunta: isso melhora a experiência do nosso cliente? Se não, voltamos para a estaca zero.</p></div>
+      <div class="mvi reveal d1"><div class="mvb"></div><p><strong style="color:var(--hi)">Liberdade com responsabilidade.</strong> Aqui você decide, você arrisca de forma inteligente. Autonomia é um presente que exige maturidade, e nós confiamos em você.</p></div>
+      <div class="mvi reveal d2"><div class="mvb"></div><p><strong style="color:var(--hi)">Aprendizado contínuo.</strong> Quem para de aprender, para de crescer. Investimos no desenvolvimento de cada Liguer porque quando você evolui, a LigueLead evolui junto.</p></div>
+      <div class="mvi reveal d3"><div class="mvb"></div><p><strong style="color:var(--hi)">Melhoria constante.</strong> Sempre deixe melhor do que encontrou. Essa obsessão saudável por melhorar processos, ambientes e relações é o que nos diferencia no mercado.</p></div>
+      <div class="mvi reveal d4"><div class="mvb"></div><p><strong style="color:var(--hi)">Pessoas importam genuinamente.</strong> Inclusão e cuidado não são projetos pontuais, é como a gente existe. Cada Liguer é visto, ouvido e profundamente valorizado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CRESCIMENTO -->
+<section id="crescimento">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Para onde estamos indo</span>
+      <h2 class="h2">O crescimento<br>nunca para, <span class="teal">nem o seu</span></h2>
+      <p class="sub">Quanto mais a LigueLead cresce, mais pessoas impactamos. E esse crescimento começa com cada Liguer evoluindo a cada dia.</p>
+    </div>
+    <div class="cyc reveal">
+      <div class="cs"><div class="cn">1</div><p>Melhoramos nosso produto e serviço</p></div>
+      <div class="ca">→</div>
+      <div class="cs"><div class="cn">2</div><p>Nossos clientes e usuários crescem</p></div>
+      <div class="ca">→</div>
+      <div class="cs"><div class="cn">3</div><p>Nós crescemos junto com eles</p></div>
+    </div>
+    <div class="bq reveal">
+      <p>"Para quem não sabe onde quer chegar, qualquer lugar serve. Aqui, a gente sabe exatamente onde quer chegar, e vamos juntos."</p>
+    </div>
+  </div>
+</section>
+
+<!-- CEO -->
+<section id="ceo">
+  <div class="container">
+    <div class="ceoi reveal">
+      <p class="ceot">CEO · Suellen Romero</p>
+      <p class="ceoq">"Meu trabalho não é pegar leve com as pessoas. <span class="teal">É torná-las melhores</span>, porque aqui a gente acredita que o melhor presente que você pode dar a alguém é a oportunidade real de crescer."</p>
+      <p class="ceon">— Suellen Romero, fundadora e CEO da LigueLead</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLEGAS -->
+<section id="colegas">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Nosso time</span>
+      <h2 class="h2">Colegas<br><span class="teal">Impressionantes</span></h2>
+      <div class="nline">"NUNCA ABAIXAMOS A MÉDIA"</div>
+      <p class="sub">Nossa equipe é formada por profissionais brilhantes, talentosos e orientados a resultados. O sucesso do time está diretamente ligado ao que entregamos, não ao tempo de casa ou à estabilidade confortável.</p>
+    </div>
+    <div class="cg">
+      <div class="cc reveal d1">
+        <div class="cic">⬆️</div>
+        <div>
+          <h4>Alto Impacto</h4>
+          <p>Entregam um volume impressionante de trabalho que realmente importa. São extremamente confiáveis, fazem acontecer sem precisar ser lembrados, e elevam tudo ao redor deles.</p>
+        </div>
+      </div>
+      <div class="cc reveal d2">
+        <div class="cic">❤️</div>
+        <div>
+          <h4>Paixão de Verdade</h4>
+          <p>Inspiram outros com seu ímpeto pela excelência. Se dedicam intensamente ao sucesso coletivo porque acreditam genuinamente no que fazem aqui, e isso aparece em cada entrega.</p>
+        </div>
+      </div>
+      <div class="cc reveal d3">
+        <div class="cic">💎</div>
+        <div>
+          <h4>Honestidade e Franqueza</h4>
+          <p>São conhecidos pela integridade sem ruído. Falam direto, são transparentes e preferem uma conversa difícil a um acordo tácito que prejudica o time e atrasa o crescimento.</p>
+        </div>
+      </div>
+      <div class="cc reveal d4">
+        <div class="cic">🤝</div>
+        <div>
+          <h4>Generosidade no Time</h4>
+          <p>Colocam os interesses da empresa e do time acima dos próprios. Ajudam proativamente os colegas, compartilham conhecimento sem hesitar e puxam todos para cima.</p>
+        </div>
+      </div>
+    </div>
+    <div class="mbox reveal">
+      "Colegas mediocres ou a ausência de desafios são os maiores obstáculos ao nosso progresso. Estamos continuamente nos esforçando para atrair, desenvolver e manter apenas os melhores talentos, e você é um deles."
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="container">
+    <div class="mfc reveal">
+      <h2>🔥 Libere o Seu Verdadeiro Potencial</h2>
+      <p>Nós não somos uma empresa de telefonia. Não somos um call center. Somos uma empresa que acredita que a comunicação certa, no momento certo, com a pessoa certa, transforma trajetórias, e que cada Liguer que entra aqui carrega um pedaço dessa missão.</p>
+      <p>Se você já está conosco, é porque acreditamos que você, junto ao nosso time, é capaz de contribuir com nosso objetivo e de se desenvolver até alcançar o máximo do seu potencial.</p>
+      <p><strong>Cada um de nós carrega uma centelha única que, quando unida ao nosso time, pode gerar uma chama imensa de impacto positivo.</strong> Juntos, nos comprometemos a evoluir constantemente, a enfrentar desafios com coragem e criatividade, e a nunca perder de vista a nossa missão.</p>
+      <p>O mundo digital precisa de mais comunicação humana, personalizada e com propósito. É exatamente isso que a LigueLead entrega, e é exatamente isso que você, Liguer, representa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRÍADE -->
+<section id="triade">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Framework de comportamento</span>
+      <h2 class="h2">A Tríade das<br><span class="teal">Inteligências</span></h2>
+      <p class="sub">O que torna um Liguer de alto impacto? A combinação de três inteligências que, juntas, formam a base do nosso jeito de ser.</p>
+    </div>
+    <div class="trl">
+      <div class="vennw reveal d1">
+        <svg width="320" height="300" viewBox="0 0 320 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="160" cy="108" r="88" fill="rgba(46,206,173,0.12)" stroke="rgba(46,206,173,0.4)" stroke-width="1.5"/>
+          <circle cx="104" cy="200" r="88" fill="rgba(27,168,153,0.12)" stroke="rgba(27,168,153,0.4)" stroke-width="1.5"/>
+          <circle cx="216" cy="200" r="88" fill="rgba(46,206,173,0.08)" stroke="rgba(46,206,173,0.3)" stroke-width="1.5"/>
+          <text x="160" y="52" text-anchor="middle" fill="#B8CBD8" font-size="11" font-family="Space Grotesk, sans-serif" font-weight="700">AUTÔNOMA</text>
+          <text x="52" y="240" text-anchor="middle" fill="#B8CBD8" font-size="11" font-family="Space Grotesk, sans-serif" font-weight="700">IMPACTO</text>
+          <text x="268" y="240" text-anchor="middle" fill="#B8CBD8" font-size="11" font-family="Space Grotesk, sans-serif" font-weight="700">EMOCIONAL</text>
+          <rect x="127" y="144" width="66" height="26" rx="13" fill="#2ECEAD"/>
+          <text x="160" y="161" text-anchor="middle" fill="#0B0E14" font-size="11" font-family="Space Grotesk, sans-serif" font-weight="800">VOCÊ</text>
+        </svg>
+      </div>
+      <div class="tlist">
+        <div class="tri reveal d2">
+          <div class="tib">IA</div>
+          <div>
+            <h4>Inteligência Autônoma</h4>
+            <p>Assumir responsabilidade pelas próprias ações e decisões, promovendo uma cultura de confiança e independência. Você não precisa de aprovação para cada passo, aja com propósito.</p>
+          </div>
+        </div>
+        <div class="tri reveal d3">
+          <div class="tib">IE</div>
+          <div>
+            <h4>Inteligência Emocional</h4>
+            <p>Reconhecer, entender e gerenciar suas emoções e as dos outros, facilitando um ambiente de trabalho harmonioso, produtivo e genuinamente humano.</p>
+          </div>
+        </div>
+        <div class="tri reveal d4">
+          <div class="tib">II</div>
+          <div>
+            <h4>Inteligência de Impacto</h4>
+            <p>A competência de influenciar positivamente os resultados da empresa através de ações bem fundamentadas, contribuindo para o sucesso coletivo de forma concreta e mensurável.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section id="pilares">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Nossos Pilares</span>
+      <h2 class="h2">Os sete pilares que<br><span class="teal">sustentam tudo</span></h2>
+      <p class="sub">Estes são os valores que guiam cada atitude, cada decisão e cada entrega dos Liguers. Não são palavras de parede, são o jeito como a gente existe.</p>
+    </div>
+    <div class="plg">
+      <div class="pl reveal d1">
+        <span class="pli">🔥</span>
+        <div class="pl-sub">Pilar 01</div>
+        <h3>Protagonismo</h3>
+        <p>Assumir a responsabilidade e fazer acontecer. Ser protagonista é não esperar que alguém resolva por você, é tomar iniciativa, buscar soluções e agir com atitude, sabendo que cada um é responsável pelos seus resultados e pelo impacto que gera.</p>
+      </div>
+      <div class="pl reveal d2">
+        <span class="pli">🎯</span>
+        <div class="pl-sub">Pilar 02</div>
+        <h3>Resultado</h3>
+        <p>Foco no que realmente importa: entregar valor. Resultado é transformar esforço em conquistas reais, ter metas claras, disciplina e comprometimento para alcançar o que foi proposto, sempre buscando superar expectativas.</p>
+      </div>
+      <div class="pl reveal d3">
+        <span class="pli">🧠</span>
+        <div class="pl-sub">Pilar 03</div>
+        <h3>Maestria</h3>
+        <p>Buscar evolução constante e excelência no que faz. Maestria é nunca se acomodar, é estudar, treinar, aprender com os erros e melhorar todos os dias até se tornar referência naquilo que executa.</p>
+      </div>
+      <div class="pl reveal d4">
+        <span class="pli">⚡</span>
+        <div class="pl-sub">Pilar 04</div>
+        <h3>Voracidade</h3>
+        <p>Ter fome de crescimento e vontade de vencer. Voracidade é agir com energia, velocidade e determinação, não se contentar com o básico e sempre buscar mais, com intensidade e paixão pelo que faz.</p>
+      </div>
+      <div class="pl reveal d1">
+        <span class="pli">📋</span>
+        <div class="pl-sub">Pilar 05</div>
+        <h3>Conformidade</h3>
+        <p>Fazer o certo, do jeito certo. Conformidade é seguir regras, processos e padrões com responsabilidade e ética, garantindo qualidade, organização e segurança em tudo que é feito.</p>
+      </div>
+      <div class="pl reveal d2">
+        <span class="pli">🎉</span>
+        <div class="pl-sub">Pilar 06</div>
+        <h3>Diversão</h3>
+        <p>Criar um ambiente leve, positivo e motivador. Diversão é trazer alegria para o dia a dia, celebrar conquistas e manter um clima saudável, onde trabalhar seja algo prazeroso e genuinamente inspirador.</p>
+      </div>
+      <div class="pl reveal d3">
+        <span class="pli">🔗</span>
+        <div class="pl-sub">Pilar 07</div>
+        <h3>Ligação</h3>
+        <p>Conectar pessoas, fortalecer relações e trabalhar juntos. Ligação é colaboração, parceria e comunicação, entender que ninguém cresce sozinho e que o sucesso acontece quando estamos verdadeiramente conectados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 VERDADES -->
+<section id="verdades">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Cultura & Valores</span>
+      <h2 class="h2">As 9 Verdades e<br><span class="teal">Mandamentos</span> da LigueLead</h2>
+      <p class="sub">Estes não são princípios decorativos. São regras do jogo: o código de conduta que define quem somos, como nos comportamos e o que não negociamos.</p>
+    </div>
+    <div class="vg">
+      <div class="vc reveal d1" data-n="1">
+        <h4>01 · Só cresce quem resolve problemas</h4>
+        <p>Para avançar, é necessário estar atento aos desafios e encontrar soluções eficazes. Quem reclama sem resolver não cresce aqui, e atrapalha quem quer crescer.</p>
+      </div>
+      <div class="vc reveal d2" data-n="2">
+        <h4>02 · Na dúvida, priorize o cliente</h4>
+        <p>Quando o caminho não estiver claro, pergunte: isso serve ao cliente? A resposta vai sempre mostrar o destino certo. Cliente é o norte de todas as nossas decisões.</p>
+      </div>
+      <div class="vc reveal d3" data-n="3">
+        <h4>03 · Erros são toleráveis, falhas inadmissíveis</h4>
+        <p>Aprender com erros é parte do crescimento. Mas repetir a mesma falha sem corrigir o processo. Isso não toleramos. Aprenda, ajuste, siga em frente.</p>
+      </div>
+      <div class="vc reveal d1" data-n="4">
+        <h4>04 · Use intuição, decida com dados</h4>
+        <p>A combinação de insights humanos com informações concretas é a chave para decisões assertivas. Nem só feeling, nem só planilha. Os dois juntos.</p>
+      </div>
+      <div class="vc reveal d2" data-n="5">
+        <h4>05 · Se não estudar, você está fora</h4>
+        <p>O aprendizado contínuo não é opcional, é a diferença entre ficar para trás e liderar o mercado. Invista em você todos os dias. Não existe piloto automático aqui.</p>
+      </div>
+      <div class="vc reveal d3" data-n="6">
+        <h4>06 · Ofereça contexto, não imposição</h4>
+        <p>Dê informações e orientações em vez de ordens. Quem entende o porquê executa melhor, com mais motivação e com muito mais resultado.</p>
+      </div>
+      <div class="vc reveal d1" data-n="7">
+        <h4>07 · Sempre deixe melhor do que encontrou</h4>
+        <p>Cada processo, ferramenta e relacionamento, deixe em melhor estado do que você encontrou. Essa obsessão saudável por melhoria é o que nos diferencia no longo prazo.</p>
+      </div>
+      <div class="vc reveal d2" data-n="8">
+        <h4>08 · Excelência é o seu normal</h4>
+        <p>Não é um esforço extra, é o padrão mínimo. Alcançar e manter altos níveis de desempenho é o que se espera de cada Liguer. Todo dia, sem exceção.</p>
+      </div>
+      <div class="vc reveal d3" data-n="9">
+        <h4>09 · Somos um time, não uma família</h4>
+        <p>Times de alta performance se apoiam para vencer juntos, com responsabilidade mútua e compromisso real. Ajude os outros a serem ótimos. Quando o time sobe, todos sobem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRABALHO -->
+<section id="trabalho">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Nossa cultura</span>
+      <h2 class="h2">Um lugar de trabalho<br><span class="teal">verdadeiramente incrível</span></h2>
+    </div>
+    <div class="trg">
+      <div class="trt reveal d1">
+        <p>Um ambiente incrível vai muito além de café quentinho, Happy Liguers e comidas gostosas. Isso tudo faz parte, e a gente adora! mas o que realmente define onde queremos trabalhar é outra coisa.</p>
+        <p><span class="hi2">Para nós, ser um lugar de trabalho incrível significa criar uma cultura que atrai e mantém colegas impressionantes</span>, pessoas que amam o que fazem e se dedicam com paixão à nossa missão.</p>
+        <p>Aqui valorizamos o desenvolvimento profissional, incentivamos nossos talentos a aprender, crescer e se desafiar constantemente. Porque quando você cresce, a LigueLead cresce. E quando a LigueLead cresce, mais pessoas no Brasil podem transformar suas vidas através do conhecimento.</p>
+      </div>
+      <div class="alc reveal d2">
+        <h4>⚠️ Pontos de Atenção, Liguer</h4>
+        <div class="alr">
+          <div class="alb"></div>
+          <p>Na LigueLead, <strong>não toleramos</strong> qualquer tipo de preconceito, discriminação ou comportamento que comprometa o respeito e a inclusão no ambiente de trabalho, ponto final.</p>
+        </div>
+        <div class="alr">
+          <div class="alb"></div>
+          <p>É estritamente proibido o uso de substâncias entorpecentes durante o horário de trabalho e nos intervalos.</p>
+        </div>
+        <div class="alr">
+          <div class="alb"></div>
+          <p>Nosso compromisso é manter um ambiente <strong>seguro, ético e saudável</strong> para todos os colaboradores, sem exceção e sem negociação.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COOLTURA -->
+<section id="cooltura">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Cooltura</span>
+      <h2 class="h2">Aqui as coisas ficam<br><span class="teal">ainda mais empolgantes!</span></h2>
+    </div>
+    <div class="ci reveal">
+      <p>Festas e comemorações são o coração da nossa cultura organizacional. Mais do que simples eventos sociais, esses momentos de celebração fortalecem laços, promovem um ambiente positivo e impulsionam a motivação de todos. Com um calendário recheado de celebrações, construímos uma cultura mais unida, onde cada conquista é reconhecida e cada Liguer se sente genuinamente valorizado.</p>
+    </div>
+    <div class="eg">
+      <div class="ec reveal d1">
+        <span class="ee">🎉</span>
+        <h3>Happy Liguers</h3>
+        <p>Todo início de mês tem motivo para celebrar! Na primeira sexta-feira de cada mês, a LigueLead realiza uma festa para dar aquele gás extra ao time. Descontração, conexão e muita energia para começar o mês no ritmo certo.</p>
+      </div>
+      <div class="ec reveal d2">
+        <span class="ee">🎂</span>
+        <h3>Aniversariantes do Mês</h3>
+        <p>Cada mês criamos um momento especial para celebrar os aniversários dos nossos queridos Liguers. Uma oportunidade única de nos reunirmos, compartilharmos sorrisos e honrar quem torna esta jornada tão significativa.</p>
+      </div>
+      <div class="ec reveal d3">
+        <span class="ee">🏆</span>
+        <h3>Marcos dos Liguers</h3>
+        <p>A cada aniversário de empresa, celebramos o comprometimento e a dedicação dos nossos colaboradores com um presente muito especial. Um momento único para agradecer a cada um pela contribuição ao crescimento da LigueLead.</p>
+      </div>
+      <div class="ec reveal d4">
+        <span class="ee">🎊</span>
+        <h3>Pequenas Celebrações</h3>
+        <p>Dia das Mães, Dia dos Pais, Dia das Crianças, Páscoa e muito mais! Celebrar datas especiais faz parte de quem somos, porque Liguer se sente em casa aqui, e casa boa comemora tudo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTOS INSTITUCIONAIS -->
+<section id="momentos">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Rituais da empresa</span>
+      <h2 class="h2">Os momentos que<br><span class="teal">nos mantêm alinhados</span></h2>
+      <p class="sub">Além das celebrações da Cooltura, temos rituais estratégicos que garantem que todo o time esteja conectado com os resultados, os planos e o rumo da LigueLead.</p>
+    </div>
+    <div class="mg">
+
+      <!-- ALL HANDS -->
+      <div class="mc ah reveal d1">
+        <div class="mfreq">📅 Mensal</div>
+        <span class="mc-icon">🙌</span>
+        <h3>All Hands</h3>
+        <p class="intro">Uma vez por mês, paramos tudo e nos reunimos como empresa. O All Hands é o nosso momento de olhar para trás e para frente ao mesmo tempo, celebrar o que foi feito, entender o caminho que vem pela frente e reconhecer quem fez a diferença.</p>
+        <div class="mc-items">
+          <div class="mci"><div class="mci-dot"></div><p><strong style="color:var(--hi)">O que fizemos.</strong> Revisamos as principais entregas e resultados do mês: o que conquistamos, o que aprendemos e o que poderia ter sido melhor.</p></div>
+          <div class="mci"><div class="mci-dot"></div><p><strong style="color:var(--hi)">Para onde vamos.</strong> Apresentamos os planos, prioridades e metas do próximo mês para que todo o time esteja alinhado e saiba exatamente o que é esperado.</p></div>
+          <div class="mci"><div class="mci-dot"></div><p><strong style="color:var(--hi)">Reconhecimento.</strong> Celebramos os Liguers que se destacaram, porque reconhecer quem faz a diferença é parte essencial de quem somos.</p></div>
+          <div class="mci"><div class="mci-dot"></div><p><strong style="color:var(--hi)">Transparência radical.</strong> Nenhum Liguer deveria ficar de fora dos acontecimentos da empresa. O All Hands existe para isso: informar, engajar e conectar todos ao mesmo propósito.</p></div>
+        </div>
+      </div>
+
+      <!-- MAGIC EYES -->
+      <div class="mc me reveal d2">
+        <div class="mfreq">🗓️ Trimestral</div>
+        <span class="mc-icon">✨</span>
+        <h3>Magic Eyes</h3>
+        <p class="intro">A cada três meses, a LigueLead faz uma pausa estratégica para olhar o trimestre com clareza: os resultados reais, as entregas que prometemos, o que surpreendeu e o que precisa evoluir. É o encontro mais importante do ciclo.</p>
+        <div class="mc-items">
+          <div class="mci"><div class="mci-dot"></div><p><strong style="color:var(--hi)">Resultados do trimestre.</strong> Uma visão honesta e detalhada sobre tudo o que foi entregue: números, metas, impacto e evolução em relação ao trimestre anterior.</p></div>
+          <div class="mci"><div class="mci-dot"></div><p><strong style="color:var(--hi)">Aprendizados e ajustes.</strong> Revisamos o que funcionou, o que não funcionou e quais mudanças de rota são necessárias para o próximo ciclo.</p></div>
+          <div class="mci"><div class="mci-dot"></div><p><strong style="color:var(--hi)">Planos e visão futura.</strong> Apresentamos as apostas estratégicas para o próximo trimestre: prioridades, projetos e o que cada área precisa entregar para que a empresa avance.</p></div>
+        </div>
+        <div class="mc-ceo">
+          <span style="font-size:1.4rem">👁️</span>
+          <span>O <strong>Magic Eyes</strong> é o momento em que a <strong>CEO Suellen Romero</strong> se faz mais presente, trazendo visão estratégica, contexto de mercado e a direção que guia cada decisão da empresa.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LÍDERES -->
+<section id="lideres">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Manual dos Líderes</span>
+      <h2 class="h2">Aqui escolhemos<br><span class="teal">crescer rápido e certo</span></h2>
+    </div>
+    <div class="li reveal">
+      <p>Um dos maiores limitadores do crescimento de qualquer empresa não é o mercado, nem a concorrência, é a <strong style="color:var(--teal)">falta de líderes prontos para os novos desafios</strong>. Cada novo projeto, nova área, nova equipe precisa de um líder comprometido. A velocidade de crescimento da empresa está diretamente ligada à velocidade de formação de novos líderes.</p>
+    </div>
+
+    <div class="ls">
+      <h3 class="lsh reveal">O que esperamos dos nossos líderes</h3>
+      <div class="el">
+        <div class="er reveal d1"><div class="ck">✓</div><p>Dão crédito à equipe, não a si mesmos.</p></div>
+        <div class="er reveal d2"><div class="ck">✓</div><p>Não procuram . Buscam soluções com agilidade.</p></div>
+        <div class="er reveal d3"><div class="ck">✓</div><p>Contratam pessoas melhores do que eles próprios, sem insegurança.</p></div>
+        <div class="er reveal d4"><div class="ck">✓</div><p>Reconhecem publicamente um trabalho excepcional.</p></div>
+        <div class="er reveal d1"><div class="ck">✓</div><p>Tratam de forma reservada os problemas individuais da equipe.</p></div>
+        <div class="er reveal d2"><div class="ck">✓</div><p>Assumem responsabilidades com prontidão, não transferem.</p></div>
+        <div class="er reveal d3"><div class="ck">✓</div><p>Usam as metas como incentivo, nunca como punição ou pressão negativa.</p></div>
+        <div class="er reveal d4"><div class="ck">✓</div><p>Valorizam e reconhecem quem vai além das atribuições do cargo.</p></div>
+      </div>
+    </div>
+
+    <div class="ls">
+      <h3 class="lsh reveal">O que um líder faz, as 8 funções essenciais</h3>
+      <div class="fg">
+        <div class="fi reveal d1"><div class="fn">1</div><div><h5>Vende Ideias</h5><p>Quando alguém compra uma ideia, se torna mais engajado e não precisa ser forçado. Liderar é convencer pelo exemplo e pelo contexto, não pelo poder.</p></div></div>
+        <div class="fi reveal d2"><div class="fn">2</div><div><h5>Gerencia Acordos</h5><p>Cria, renegocia, comunica e monitora os acordos feitos com a equipe, clientes internos e externos e a liderança da empresa.</p></div></div>
+        <div class="fi reveal d3"><div class="fn">3</div><div><h5>Remove Obstáculos</h5><p>Limpa o caminho e protege a equipe para que possam se concentrar no que realmente importa e entregar resultados consistentes.</p></div></div>
+        <div class="fi reveal d4"><div class="fn">4</div><div><h5>Desenvolve Pessoas</h5><p>Ajuda a identificar pontos cegos e oportunidades de melhoria, incentivando positivamente cada membro a crescer além do que acreditam ser possível.</p></div></div>
+        <div class="fi reveal d1"><div class="fn">5</div><div><h5>Realiza Acompanhamento</h5><p>Monitora regularmente as demandas, projetos, processos e relacionamentos pelos quais é responsável, com consistência, não só nas crises.</p></div></div>
+        <div class="fi reveal d2"><div class="fn">6</div><div><h5>Traz Clareza</h5><p>Torna o incerto mais certo, o incompleto mais completo e o desalinhado mais alinhado, traduzindo a visão estratégica para o dia a dia da equipe.</p></div></div>
+        <div class="fi reveal d3"><div class="fn">7</div><div><h5>Constrói Segurança</h5><p>Cria um ambiente onde as pessoas não têm medo de admitir erros e onde o respeito prevalece mesmo nas condições mais difíceis e sob pressão.</p></div></div>
+        <div class="fi reveal d4"><div class="fn">8</div><div><h5>Estabelece Exemplo</h5><p>Pratica o que prega. Se compromete com a equipe e os resultados, e abraça a cultura da empresa todos os dias, sem exceção e sem dia ruim.</p></div></div>
+      </div>
+    </div>
+
+    <div class="ls">
+      <h3 class="lsh reveal">Vácuo de Liderança</h3>
+      <div class="vbox reveal">
+        <p>Quando alguém é promovido, a posição que ocupava fica vazia. Esse é o "vácuo de liderança". À medida que a empresa cresce e mais pessoas sobem, é essencial garantir que esses espaços sejam preenchidos por novos líderes qualificados. Por isso, <strong>todo líder precisa estar constantemente formando seu sucessor</strong>. Crescer aqui significa preparar o próximo que vai crescer depois de você.</p>
+      </div>
+    </div>
+
+    <div class="ls">
+      <h3 class="lsh reveal">Delegação Efetiva</h3>
+      <div class="delg">
+        <div class="di reveal d1"><h5>Por que é importante</h5><p>Explique de forma clara e concisa por que esta tarefa é crucial para o sucesso da iniciativa. Contexto gera comprometimento real.</p></div>
+        <div class="di reveal d2"><h5>Consequências do não cumprimento</h5><p>Detalhe os impactos negativos caso a tarefa não seja realizada, para motivar conscientemente, não pelo medo ou pela pressão.</p></div>
+        <div class="di reveal d3"><h5>Condições e restrições</h5><p>Esclareça quaisquer requisitos ou limitações que devem ser considerados. Clareza evita retrabalho e frustrações desnecessárias.</p></div>
+        <div class="di reveal d4"><h5>Parâmetros de sucesso</h5><p>Defina claramente como será medido o sucesso desta tarefa. Sem critérios claros, não há como avaliar, nem como celebrar.</p></div>
+      </div>
+    </div>
+
+    <div class="ls">
+      <h3 class="lsh reveal">A Regra de 3</h3>
+      <div class="r3 reveal">
+        <div class="r3n">3×</div>
+        <h4>Um talento vale por pelo menos 3 medianos</h4>
+        <ul class="rl">
+          <li>Talentos encontram maneiras mais eficientes de gerar resultados, eles pensam e executam diferente.</li>
+          <li>Cometem menos erros e, consequentemente, geram menos retrabalho e impacto negativo na satisfação dos clientes.</li>
+          <li>Usam habilidades interpessoais e comunicação para multiplicar o impacto do time inteiro.</li>
+          <li>Quando um talento cria uma melhoria de 50% e a compartilha com mais 4 pessoas, a produtividade total do time sobe <strong style="color:var(--teal)">250%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ls">
+      <h3 class="lsh reveal">Como identificar um erro de contratação</h3>
+      <p class="sub reveal" style="margin-bottom:28px;max-width:100%">Erros de contratação acontecem. Quando acontecem, aja rapidamente, tanto pelo bem do profissional quanto pelo da empresa. Faça estas 4 perguntas periodicamente:</p>
+      <div class="pqg">
+        <div class="pqc reveal d1"><div class="pqn">1</div><p>Essa pessoa é um Liguer impressionante que eleva o time ao redor dela?</p></div>
+        <div class="pqc reveal d2"><div class="pqn">2</div><p>Essa pessoa absorveu as 9 Verdades e Mandamentos da nossa cultura?</p></div>
+        <div class="pqc reveal d3"><div class="pqn">3</div><p>Se ela dissesse que vai sair, eu brigaria com meus superiores para mantê-la?</p></div>
+        <div class="pqc reveal d4"><div class="pqn">4</div><p>Eu contrataria essa pessoa novamente, conhecendo-a como conheço hoje?</p></div>
+      </div>
+    </div>
+
+    <div class="ls">
+      <h3 class="lsh reveal">Como saber quem promover</h3>
+      <div class="prg">
+        <div class="pri reveal d1"><div class="prn">01</div><p>Busca constantemente entender a cabeça dos nossos usuários e clientes.</p></div>
+        <div class="pri reveal d2"><div class="prn">02</div><p>Bate suas metas regularmente, não de vez em quando ou só quando convém.</p></div>
+        <div class="pri reveal d3"><div class="prn">03</div><p>Faz uma diferença positiva não só no seu trabalho, mas em todo o time.</p></div>
+        <div class="pri reveal d4"><div class="prn">04</div><p>Está constantemente se aprimorando, não espera ninguém pedir para aprender.</p></div>
+        <div class="pri reveal d1"><div class="prn">05</div><p>Aprende o tempo todo e compartilha os aprendizados com o restante da equipe.</p></div>
+        <div class="pri reveal d2"><div class="prn">06</div><p>É proativo, não espera alguém dizer o que deve ser feito para começar a agir.</p></div>
+        <div class="pri reveal d3"><div class="prn">07</div><p>Age e se importa com a empresa e com sua equipe como se já fosse um líder.</p></div>
+        <div class="pri reveal d4"><div class="prn">08</div><p>Está disposto a fazer atividades além das atribuições formais do seu cargo.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ENCERRAMENTO -->
+<section id="enc">
+  <div class="container">
+    <div class="enci">
+      <span class="tag reveal" style="margin-bottom:28px">Você chegou até aqui 🎉</span>
+      <h2 class="reveal">Agora é hora de<br>colocar em prática!</h2>
+      <p class="reveal d1">Você já conhece as verdades e mandamentos, os pilares e a cultura da LigueLead. Agora você carrega o nosso código, não só no papel, mas nas suas atitudes, decisões e no jeito como trata cada pessoa que cruza seu caminho.</p>
+      <p class="reveal d2">Sempre que precisar tomar uma decisão, volte aqui. Sempre que se sentir perdido, lembre do propósito. Sempre que duvidar do caminho, olhe para os valores. Respeitando essas orientações, você vai contribuir com a evolução da empresa e crescer junto com a LigueLead.</p>
+      <div class="cs2 reveal d3">Nós somos a nossa cultura.</div>
+      <p class="reveal d4" style="font-size:1.15rem;color:var(--white);font-weight:500">Aproveite cada oportunidade de evoluir que a LigueLead te oferece. 🚀</p>
+      <div class="ecta reveal d5">
+        <a href="#hero" class="btn-p">↑ Ler novamente</a>
+        <a href="#qrs" class="btn-o">📲 Compartilhar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QR CODE -->
+<section id="qrs">
+  <div class="container">
+    <div class="qrl">
+      <div class="qrt reveal">
+        <span class="tag">Acesso fácil</span>
+        <h3>Compartilhe este manual<br>com o time</h3>
+        <p>Escaneie o QR Code com seu celular para abrir este manual a qualquer momento, ou compartilhe o link direto com novos Liguers no onboarding.</p>
+        <p>Salve este arquivo HTML em qualquer servidor, Google Drive, Notion ou ferramenta de compartilhamento para que todos tenham acesso imediato.</p>
+        <div class="qtags">
+          <span class="qtag">📁 Salve como HTML</span>
+          <span class="qtag">☁️ Hospede no Drive</span>
+          <span class="qtag">📲 QR Code gerado</span>
+          <span class="qtag">🔗 Link compartilhável</span>
+        </div>
+      </div>
+      <div class="qvis reveal d2">
+        <div class="qbox">
+          <div id="qrc"></div>
+        </div>
+        <p class="qcap">Aponte a câmera do celular para o QR Code<br>para acessar o Manual de Cultura LigueLead</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="fi2">
+      <div class="flogo">
+        <img src="data:image/png;base64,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" alt="LigueLead" height="32" style="display:block">
+      </div>
+      <p class="ft">Feito com 💚 para os <strong style="color:#2ECEAD">Liguers</strong> que transformam o mundo através da comunicação.</p>
+      <div class="flinks">
+        <a href="https://liguelead.com.br" target="_blank">Site</a>
+        <a href="https://instagram.com/liguelead" target="_blank">Instagram</a>
+        <a href="#hero">Topo</a>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:24px;font-size:.78rem;color:#5E7280">© 2026 LigueLead · Manual de Cultura · Todos os direitos reservados</p>
+  </div>
+</footer>
+
+<button id="fab" title="Voltar ao topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const pb=document.getElementById('pb');
+const nav=document.getElementById('nav');
+const fab=document.getElementById('fab');
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,m=document.body.scrollHeight-window.innerHeight;
+  pb.style.width=(s/m*100)+'%';
+  nav.classList.toggle('sc',s>20);
+  fab.classList.toggle('vis',s>400);
+});
+const hbtn=document.getElementById('hbtn'),mn=document.getElementById('mn');
+hbtn.addEventListener('click',()=>{
+  hbtn.classList.toggle('open');mn.classList.toggle('open');
+  document.body.style.overflow=mn.classList.contains('open')?'hidden':'';
+});
+document.querySelectorAll('.mn-link').forEach(a=>{
+  a.addEventListener('click',()=>{hbtn.classList.remove('open');mn.classList.remove('open');document.body.style.overflow='';});
+});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function animateCounter(el,target){
+  let start=0;const step=target/112;
+  const t=setInterval(()=>{start=Math.min(start+step,target);el.textContent=Math.floor(start);if(start>=target){el.textContent=target;clearInterval(t);}},16);
+}
+const cobs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target,t=parseInt(el.dataset.target);if(!isNaN(t)){animateCounter(el,t);cobs.unobserve(el);}}});},{threshold:0.5});
+document.querySelectorAll('.counter,.sn[data-target]').forEach(el=>cobs.observe(el));
+const tw=document.getElementById('tw');
+const words=['Liguer!','Protagonista!','Transformador!','Liguer!'];
+let wi=0,ci=0,del=false;
+function tw2(){
+  const w=words[wi];
+  if(!del){tw.textContent=w.substring(0,ci+1);ci++;if(ci===w.length){del=true;setTimeout(tw2,2200);return;}}
+  else{tw.textContent=w.substring(0,ci-1);ci--;if(ci===0){del=false;wi=(wi+1)%words.length;}}
+  setTimeout(tw2,del?60:100);
+}
+setTimeout(tw2,1200);
+(function(){
+  try{new QRCode(document.getElementById('qrc'),{text:window.location.href||'https://liguelead.com.br/cultura',width:200,height:200,colorDark:'#0B0E14',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});}
+  catch(e){document.getElementById('qrc').innerHTML='<div style="width:200px;height:200px;display:flex;align-items:center;justify-content:center;background:#f0f0f0;color:#333;font-size:.8rem;text-align:center;border-radius:8px;padding:16px;">QR Code gerado ao abrir no navegador</div>';}
+})();
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});
+});
+</script>
+</body>
+</html>
